@@ -1,0 +1,1 @@
+{"dependencies":{"dotenv":"^16.4.5","express":"^4.21.2"},"description":"WhatsApp Business Platform Cloud API resmi Meta — REST API untuk kirim pesan teks, template, media, dan terima webhook","engines":{"node":">=18"},"main":"server.js","name":"whatsapp-business-api","scripts":{"dev":"node --watch server.js","start":"node server.js"},"type":"commonjs","version":"1.0.0"}
