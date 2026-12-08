@@ -292,8 +292,12 @@ app.post('/webhook', async (req, res) => {
 
 app.use((_req, res) => res.status(404).json({ ok: false, error: 'Endpoint tidak ditemukan. Lihat GET / untuk daftar endpoint.' }));
 
-app.listen(PORT, () => {
-  console.log(`WhatsApp Business API jalan di http://localhost:${PORT}`);
-  console.log(`Graph API: ${GRAPH_VERSION} | Terkonfigurasi: ${isConfigured() ? 'YA' : 'BELUM — isi .env dulu, lihat README.md'}`);
-  console.log(`Webhook: http://localhost:${PORT}/webhook (butuh URL publik HTTPS untuk didaftarkan ke Meta)`);
-});
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`WhatsApp Business API jalan di http://localhost:${PORT}`);
+    console.log(`Graph API: ${GRAPH_VERSION} | Terkonfigurasi: ${isConfigured() ? 'YA' : 'BELUM — isi .env dulu, lihat README.md'}`);
+    console.log(`Webhook: http://localhost:${PORT}/webhook (butuh URL publik HTTPS untuk didaftarkan ke Meta)`);
+  });
+}
+
+module.exports = app;
